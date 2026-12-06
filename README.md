@@ -13,7 +13,7 @@ Welcome to my academic repository for **User Interface Development**, part of th
 | **Module 03: HTML5 & CSS3 Fundamentals** | Semantic markup, forms, CSS box model, Flexbox, Grid, positioning, and media queries. | Completed | [`03-html-css-fundamentals/`](./03-html-css-fundamentals/) |
 | **Module 04: JavaScript & DOM Manipulation** | Variables, operators, conditionals (`if/else`), input validation, event delegation, and `localStorage`. | Completed | [`04-javascript-intro/`](./04-javascript-intro/) |
 | **Module 05: Frameworks (Bootstrap & Vue)** | Responsive grid layouts with Bootstrap 5 and reactive data binding with Vue 3. | Completed | [`05-frameworks-bootstrap-vue/`](./05-frameworks-bootstrap-vue/) |
-| **Module 06: Final Academic Project** | Integrated interface project with UI prototype sketch and full web implementation. | Upcoming (Dec 08) | [`06-final-project/`](./06-final-project/) |
+| **Module 06: Final Academic Project** | Integrated interface project with UI prototype sketch and full web implementation. | Completed | [`06-final-project/`](./06-final-project/) |
 
 ---
 
