@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!-- index.html: Page structure and content of Color Harmony Studio.
+     The text is written in English here. script.js replaces it with the selected
+     language using the data-i18n attributes. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Generate harmonious color palettes and preview them in a live interface.">
+  <title>Color Harmony Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipLink">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <h1 class="brand-title">Color Harmony Studio</h1>
+          <p class="brand-tagline" data-i18n="brandTagline">Generate, Explore &amp; Preview Color Palettes</p>
+        </div>
+
+        <div class="header-tools" role="group" aria-label="Display settings" data-i18n-label="settingsLabel">
+          <button type="button" id="languageButton" class="button button-secondary">
+            <span id="languageButtonText" lang="pt-BR">Português (BR)</span>
+          </button>
+          <button type="button" id="themeButton" class="button button-secondary">
+            <span id="themeIcon" aria-hidden="true">&#9790;</span>
+            <span id="themeButtonText">Switch to dark mode</span>
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation" data-i18n-label="navLabel">
+        <ul class="nav-list">
+          <li><a href="#generator" data-i18n="navGenerator">Generator</a></li>
+          <li><a href="#preview" data-i18n="navPreview">Live preview</a></li>
+          <li><a href="#export" data-i18n="navExport">Export CSS</a></li>
+          <li><a href="#documentation" data-i18n="navDocs">Documentation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container" tabindex="-1">
+
+    <!-- Section 1: color form, harmony modes and palette -->
+    <section id="generator" class="panel" aria-labelledby="generatorTitle">
+      <h2 id="generatorTitle" data-i18n="generatorTitle">1. Choose a base color</h2>
+
+      <form id="colorForm" class="color-form" novalidate>
+        <div class="field">
+          <label for="baseColorInput" data-i18n="colorPickerLabel">Base color picker</label>
+          <input type="color" id="baseColorInput" value="#3b82f6">
+        </div>
+
+        <div class="field field-grow">
+          <label for="hexTextInput" data-i18n="hexLabel">HEX code</label>
+          <input type="text" id="hexTextInput" value="#3B82F6" maxlength="7"
+                 autocomplete="off" spellcheck="false" aria-describedby="hexHelp hexError">
+          <p id="hexHelp" class="help-text" data-i18n="hexHelp">Example: #3B82F6</p>
+          <p id="hexError" class="error-text" role="alert"></p>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="button button-primary" data-i18n="applyHex">Apply HEX</button>
+          <button type="button" id="randomButton" class="button button-secondary" data-i18n="randomColor">Random color</button>
+        </div>
+      </form>
+
+      <h3 id="modeTitle" data-i18n="modeTitle">Harmony mode</h3>
+      <div class="mode-group" role="group" aria-labelledby="modeTitle">
+        <button type="button" class="mode-button" data-mode="complementary" aria-pressed="true">
+          <span class="check-icon" aria-hidden="true">&#10003;</span>
+          <span data-i18n="mode_complementary">Complementary</span>
+        </button>
+        <button type="button" class="mode-button" data-mode="analogous" aria-pressed="false">
+          <span class="check-icon" aria-hidden="true">&#10003;</span>
+          <span data-i18n="mode_analogous">Analogous</span>
+        </button>
+        <button type="button" class="mode-button" data-mode="triadic" aria-pressed="false">
+          <span class="check-icon" aria-hidden="true">&#10003;</span>
+          <span data-i18n="mode_triadic">Triadic</span>
+        </button>
+        <button type="button" class="mode-button" data-mode="monochromatic" aria-pressed="false">
+          <span class="check-icon" aria-hidden="true">&#10003;</span>
+          <span data-i18n="mode_monochromatic">Monochromatic</span>
+        </button>
+      </div>
+      <p id="modeDescription" class="help-text"></p>
+
+      <h3 data-i18n="paletteTitle">Generated palette</h3>
+      <ul id="paletteList" class="palette-list" aria-label="Generated color swatches"
+          data-i18n-label="paletteListLabel"></ul>
+      <p id="statusMessage" class="status-message" role="status"></p>
+    </section>
+
+    <div class="two-columns">
+      <!-- Section 2: live preview -->
+      <section id="preview" class="panel" aria-labelledby="previewTitle">
+        <h2 id="previewTitle" data-i18n="previewTitle">2. Live UI preview</h2>
+        <p class="help-text" data-i18n="previewHelp">Select a swatch above to see its colors applied to a real interface.</p>
+
+        <div class="preview" role="group" aria-label="Miniature interface using the selected palette color"
+             data-i18n-label="previewLabel">
+          <div class="preview-nav">
+            <span class="preview-brand" data-i18n="previewBrand">Brand</span>
+            <span class="preview-links">
+              <span data-i18n="previewHome">Home</span>
+              <span data-i18n="previewFeatures">Features</span>
+              <span data-i18n="previewContact">Contact</span>
+            </span>
+          </div>
+          <div class="preview-body">
+            <span class="preview-badge" data-i18n="previewBadge">New</span>
+            <p class="preview-title" data-i18n="previewHeading">Design with confidence</p>
+            <p data-i18n="previewIntro">See how your palette behaves in headings, buttons and cards before writing any code.</p>
+            <div class="preview-card">
+              <p class="preview-card-title" data-i18n="previewCardTitle">Content card</p>
+              <p data-i18n="previewCardText">Cards group related content and use a soft surface color.</p>
+              <div class="preview-actions">
+                <span class="preview-button" data-i18n="previewPrimary">Primary action</span>
+                <span class="preview-button-outline" data-i18n="previewSecondary">Learn more</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: export -->
+      <section id="export" class="panel" aria-labelledby="exportTitle">
+        <h2 id="exportTitle" data-i18n="exportTitle">3. Export CSS</h2>
+        <p class="help-text" data-i18n="exportHelp">Generate CSS custom properties for the current palette.</p>
+        <div class="form-actions">
+          <button type="button" id="exportButton" class="button button-primary" data-i18n="exportButton">Export CSS</button>
+          <button type="button" id="copyCssButton" class="button button-secondary" data-i18n="copyCss">Copy CSS</button>
+        </div>
+        <label for="cssOutput" data-i18n="cssLabel">Exported CSS</label>
+        <textarea id="cssOutput" readonly rows="12"
+                  placeholder="Press &quot;Export CSS&quot; to generate the code."></textarea>
+        <p id="exportStatus" class="status-message" role="status"></p>
+      </section>
+    </div>
+
+    <!-- Section 4: documentation -->
+    <section id="documentation" class="panel" aria-labelledby="documentationTitle">
+      <h2 id="documentationTitle" data-i18n="docTitle">4. Project documentation and design decisions</h2>
+
+      <h3 data-i18n="docPurposeTitle">Purpose and target users</h3>
+      <p data-i18n="docPurposeText">Color Harmony Studio is a small design utility for students learning UI design and front-end development. It solves the problem of choosing colors that work well together and of seeing them in a real interface.</p>
+
+      <h3 data-i18n="docFlowTitle">Main interaction flow</h3>
+      <ol>
+        <li data-i18n="docFlow1">Choose a base color (picker, HEX field or random button).</li>
+        <li data-i18n="docFlow2">Select a harmony mode.</li>
+        <li data-i18n="docFlow3">Click a swatch to apply it to the live preview.</li>
+        <li data-i18n="docFlow4">Copy a HEX code or export the palette as CSS variables.</li>
+      </ol>
+
+      <h3 data-i18n="docUxTitle">UX/UI decisions</h3>
+      <ul>
+        <li data-i18n="docUx1">Controls come first and results follow, so the page reads from top to bottom.</li>
+        <li data-i18n="docUx2">Sections are separated cards with consistent spacing, built on a design system of CSS custom properties.</li>
+        <li data-i18n="docUx3">Every action shows a text message in a status area.</li>
+        <li data-i18n="docUx4">The interface was planned as a text wireframe before it was coded.</li>
+        <li data-i18n="docUx5">A language switcher (English and Brazilian Portuguese) and a light/dark theme button are placed in the header. The interface always starts in English; the theme choice is remembered.</li>
+      </ul>
+
+      <h3 data-i18n="docA11yTitle">Accessibility decisions</h3>
+      <ul>
+        <li data-i18n="docA11y1">Semantic landmarks (header, nav, main, section, footer), a skip link and a logical heading hierarchy.</li>
+        <li data-i18n="docA11y2">Labels linked to inputs, descriptive aria-labels, and live regions (role="status" and role="alert") for feedback.</li>
+        <li data-i18n="docA11y3">Visible focus outlines, full keyboard operation and controls at least 44px tall.</li>
+        <li data-i18n="docA11y4">Color is never the only signal: every swatch shows its name, HEX code, contrast ratio and role in text, the selected swatch has a thick outline and a check mark, and messages start with a symbol.</li>
+        <li data-i18n="docA11y5">Text color on swatches is chosen with relative luminance, and the light and dark themes use separate color values chosen for readable contrast. The reduced-motion preference is respected.</li>
+      </ul>
+
+      <h3 data-i18n="docResponsiveTitle">Responsive design decisions</h3>
+      <ul>
+        <li data-i18n="docResponsive1">Mobile-first CSS that works from 320px upward.</li>
+        <li data-i18n="docResponsive2">Flexbox for the header, forms and buttons; CSS Grid for the swatches and the two-column layout.</li>
+        <li data-i18n="docResponsive3">Media queries at 600px and 900px.</li>
+      </ul>
+
+      <h3 data-i18n="docTechTitle">Technologies and concepts applied</h3>
+      <p data-i18n="docTechText">HTML5, CSS3 (custom properties, Flexbox, Grid, media queries) and Vanilla JavaScript: functions, arrays, conditionals, loops, validation, events, DOM creation and manipulation, CSS variables updated from JavaScript, and a translation object for two languages. No libraries are used.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-credits" data-i18n="footerCredits">Created by Thiago Santos</p>
+      <p data-i18n="footerDescription">Color Harmony Studio &mdash; An interactive color exploration tool.</p>
+      <p data-i18n="footerCourse">Final project, Interface Development, CEUB.</p>
+    </div>
+  </footer>
+</body>
+</html>
