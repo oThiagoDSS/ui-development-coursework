@@ -1,6 +1,6 @@
 # Module 04: JavaScript Fundamentals — DOM, Conditionals & Events
 
-![Status](https://img.shields.io/badge/Status-In%20Progress-blue?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen?style=flat-square)
 ![Stack](https://img.shields.io/badge/Stack-JavaScript%20(ES6%2B)%20%7C%20DOM%20%7C%20CSS3-yellow?style=flat-square)
 
 ## Overview
