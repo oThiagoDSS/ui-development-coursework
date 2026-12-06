@@ -1,0 +1,376 @@
+/* styles.css: Layout, light and dark themes, and responsive design for Color Harmony Studio. */
+
+/* ---------- 1. Variables: light theme (default) ---------- */
+:root {
+  --color-bg: #f4f6fb;
+  --color-surface: #ffffff;
+  --color-text: #1b2333;
+  --color-muted: #4a5568;
+  --color-border: #ccd3e3;           /* decorative borders */
+  --color-control-border: #6b7691;   /* borders of inputs and buttons (about 4.5:1 on white) */
+  --color-heading: #312e81;
+  --color-primary: #4338ca;
+  --color-primary-hover: #312e81;
+  --color-on-primary: #ffffff;       /* text color on top of the primary color */
+  --color-soft: #eef2ff;
+  --color-focus: #1d4ed8;
+  --color-error: #b91c1c;
+  --color-footer-bg: #312e81;
+  --shadow: 0 2px 8px rgba(27, 35, 51, 0.1);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --radius: 10px;
+  --font-main: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, Consolas, "Courier New", monospace;
+
+  /* Preview variables: script.js overwrites these (these are the default values) */
+  --preview-primary: #3b82f6;
+  --preview-primary-text: #000000;
+  --preview-secondary: #f59e0b;
+  --preview-secondary-text: #000000;
+  --preview-accent: #10b981;
+  --preview-accent-text: #000000;
+  --preview-surface: #f2f6fd;
+  --preview-card: #ffffff;
+  --preview-ink: #121a29;
+  --preview-border: #d3def2;
+}
+
+/* Dark theme: script.js adds the class "dark-theme" to the body */
+body.dark-theme {
+  --color-bg: #0f1420;
+  --color-surface: #1a2132;
+  --color-text: #e8ecf5;
+  --color-muted: #b8c1d6;
+  --color-border: #34405a;
+  --color-control-border: #8f9bb5;
+  --color-heading: #c7d2fe;
+  --color-primary: #a5b4fc;
+  --color-primary-hover: #c7d2fe;
+  --color-on-primary: #111827;
+  --color-soft: #252d45;
+  --color-focus: #fbbf24;
+  --color-error: #fca5a5;
+  --color-footer-bg: #0a0e17;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- 2. Base styles ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Subtle color transition, used when the theme changes */
+* { transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+h1, h2, h3 { line-height: 1.25; margin: 0 0 var(--space-1); }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.1rem; margin-top: var(--space-3); }
+p { margin: 0 0 var(--space-1); }
+ul, ol { padding-left: 1.25rem; margin: 0 0 var(--space-1); }
+label { display: block; font-weight: 600; }
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: var(--space-2);
+  padding-right: var(--space-2);
+}
+
+/* Visible keyboard focus for every interactive element */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-1);
+  top: -4rem;
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: var(--radius);
+  z-index: 10;
+}
+.skip-link:focus { top: var(--space-1); }
+
+/* ---------- 3. Header and navigation ---------- */
+.site-header {
+  background-color: var(--color-surface);
+  border-bottom: 3px solid var(--color-primary);
+  padding: var(--space-2) 0;
+}
+.header-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+.brand-title { font-size: 1.5rem; color: var(--color-heading); }
+.brand-tagline { color: var(--color-muted); margin: 0; }
+.header-tools { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.site-header nav { margin-top: var(--space-2); }
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.nav-list a {
+  display: inline-block;
+  padding: 0.65rem 0.85rem;
+  color: var(--color-heading);
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--color-border);
+  border-radius: 999px;
+}
+.nav-list a:hover {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+}
+
+/* ---------- 4. Panels, forms and buttons ---------- */
+main { padding-top: var(--space-3); padding-bottom: var(--space-3); }
+main:focus { outline: none; }
+
+.panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-3) var(--space-2);
+  margin-bottom: var(--space-3);
+  min-width: 0;
+  scroll-margin-top: var(--space-2);
+}
+
+.two-columns { display: grid; grid-template-columns: 1fr; gap: 0 var(--space-3); }
+
+.help-text { color: var(--color-muted); font-size: 0.95rem; }
+.error-text { color: var(--color-error); font-weight: 600; min-height: 1.5em; }
+
+.color-form { display: flex; flex-direction: column; gap: var(--space-2); }
+.field { display: flex; flex-direction: column; gap: 0.25rem; }
+
+input[type="color"] {
+  width: 100%;
+  height: 3rem;
+  padding: 2px;
+  border: 2px solid var(--color-control-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+input[type="text"], textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font-size: 1rem;
+  font-family: var(--font-mono);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 2px solid var(--color-control-border);
+  border-radius: var(--radius);
+}
+textarea { resize: vertical; margin-top: 0.25rem; }
+::placeholder { color: var(--color-muted); opacity: 1; }
+
+/* An invalid field gets a thick dashed border, so the error is not shown by color alone */
+input[aria-invalid="true"] { border-color: var(--color-error); border-style: dashed; border-width: 3px; }
+
+.form-actions { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-bottom: var(--space-1); }
+
+.button, .mode-button, .copy-button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: var(--radius);
+  padding: 0.65rem 1rem;
+  min-height: 44px;
+}
+.button-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border: 2px solid var(--color-primary);
+}
+.button-primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+.button-secondary {
+  background: var(--color-surface);
+  color: var(--color-heading);
+  border: 2px solid var(--color-primary);
+}
+.button-secondary:hover { background: var(--color-soft); }
+
+.mode-group { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.mode-button {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 2px solid var(--color-control-border);
+}
+.mode-button:hover { border-color: var(--color-primary); background: var(--color-soft); }
+
+/* The check icon only appears on the active mode, so the active mode is not shown by color alone */
+.check-icon { display: none; }
+.mode-button[aria-pressed="true"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.mode-button[aria-pressed="true"] .check-icon { display: inline; }
+
+.status-message {
+  margin: var(--space-2) 0 0;
+  padding: 0.5rem 0.75rem;
+  min-height: 2.5rem;
+  background: var(--color-soft);
+  border-left: 4px solid var(--color-primary);
+  border-radius: 4px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.status-message.is-error { border-left-color: var(--color-error); }
+
+/* ---------- 5. Palette swatches ---------- */
+.palette-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+}
+.swatch {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+/* The selected swatch gets a thick outline (and a text label written by script.js) */
+.swatch.is-selected { border-color: var(--color-text); box-shadow: 0 0 0 4px var(--color-text); }
+
+.swatch-select {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.15rem;
+  min-height: 150px;
+  padding: var(--space-1);
+  border: 0;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.swatch-select:focus-visible { outline-offset: -6px; outline-color: currentColor; }
+.swatch-label { font-size: 0.9rem; font-weight: 600; }
+.swatch-hex { font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; }
+.swatch-contrast { font-size: 0.85rem; }
+.swatch-role { font-size: 0.85rem; font-weight: 700; }
+.swatch.is-selected .swatch-role { text-decoration: underline; }
+
+.copy-button {
+  border: 0;
+  border-top: 2px solid var(--color-border);
+  border-radius: 0;
+  background: var(--color-surface);
+  color: var(--color-heading);
+}
+.copy-button:hover { background: var(--color-soft); }
+
+/* ---------- 6. Live preview (uses the --preview-* variables set by script.js) ---------- */
+.preview {
+  background-color: var(--preview-surface);
+  color: var(--preview-ink);
+  border: 2px solid var(--preview-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.preview-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1);
+  padding: 0.75rem var(--space-2);
+  background-color: var(--preview-primary);
+  color: var(--preview-primary-text);
+}
+.preview-brand { font-weight: 700; }
+.preview-links { display: flex; flex-wrap: wrap; gap: var(--space-1); font-size: 0.95rem; }
+.preview-body { padding: var(--space-2); }
+.preview-badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  margin-bottom: var(--space-1);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background-color: var(--preview-accent);
+  color: var(--preview-accent-text);
+}
+.preview-title { font-size: 1.4rem; font-weight: 700; }
+.preview-card {
+  margin-top: var(--space-2);
+  padding: var(--space-2);
+  background-color: var(--preview-card);
+  border: 2px solid var(--preview-accent);
+  border-radius: var(--radius);
+}
+.preview-card-title { font-weight: 700; }
+.preview-actions { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-1); }
+.preview-button, .preview-button-outline {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+}
+.preview-button { background-color: var(--preview-secondary); color: var(--preview-secondary-text); }
+.preview-button-outline { border: 2px solid var(--preview-primary); }
+
+/* ---------- 7. Footer ---------- */
+.site-footer {
+  background: var(--color-footer-bg);
+  color: #ffffff;
+  padding: var(--space-3) 0;
+  text-align: center;
+}
+.site-footer p { margin: 0 0 0.25rem; }
+.footer-credits { font-weight: 700; font-size: 1.1rem; }
+
+/* ---------- 8. Responsive design ---------- */
+@media (min-width: 600px) {
+  .panel { padding: var(--space-3); }
+  .color-form { flex-direction: row; align-items: flex-start; flex-wrap: wrap; }
+  .field input[type="color"] { width: 90px; }
+  .field-grow { flex: 1 1 200px; }
+  .form-actions { margin-top: 1.75rem; }
+  .palette-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 900px) {
+  .palette-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .two-columns { grid-template-columns: 1fr 1fr; }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none; }
+}
