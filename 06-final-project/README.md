@@ -14,3 +14,7 @@ This directory contains the final integrative project for the **User Interface D
 | Project | Description | Core Stack | Folder |
 | :--- | :--- | :--- | :--- |
 | **Color Harmony Studio** | Interactive color palette generator with color-wheel math, WCAG contrast calculation, live UI preview, CSS custom property export, and EN/PT-BR localization. | HTML5, CSS3, Vanilla JS (Zero Dependencies) | [`color-harmony-studio/`](./color-harmony-studio/) |
+
+---
+
+#### [LINK DO VIDEO DE APRESENTAÇÃO](https://youtu.be/pCbs2BqS3tk)
